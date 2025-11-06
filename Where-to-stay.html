@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Где остановиться в Гейкбайыры | Geyikbayiri.com.tr</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --earth-brown: #8B6F47;
+            --earth-tan: #A0826D;
+            --forest-green: #2D5016;
+            --olive-green: #6B8E23;
+            --white: #FFFFFF;
+            --sky-blue: #87CEEB;
+            --deep-blue: #4DA6D6;
+            --light-gray: #f5f5f5;
+            --border-gray: #ddd;
+            --text-dark: #333;
+            --text-muted: #666;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--light-gray);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--olive-green) 100%);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--sky-blue) 50%, var(--olive-green) 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><path d="M0,400 Q300,300 600,350 T1200,400 L1200,600 L0,600 Z" fill="rgba(45,80,22,0.3)"/><path d="M0,450 Q300,380 600,420 T1200,450 L1200,600 L0,600 Z" fill="rgba(107,142,35,0.2)"/></svg>');
+            background-size: cover;
+            opacity: 0.6;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Filters Section */
+        .filters-section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--forest-green);
+            font-size: 0.9rem;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 0.75rem;
+            border: 2px solid var(--border-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Open Sans', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: var(--olive-green);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-gray);
+            color: var(--text-muted);
+        }
+
+        .reset-btn {
+            background: transparent;
+            border: 2px solid var(--earth-brown);
+            color: var(--earth-brown);
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background: var(--earth-brown);
+            color: var(--white);
+        }
+
+        /* Accommodations Grid */
+        .accommodations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .accommodation-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .accommodation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--earth-brown) 0%, var(--earth-tan) 100%);
+            padding: 1.5rem;
+            color: var(--white);
+        }
+
+        .card-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-type {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1.2rem;
+        }
+
+        .rating-value {
+            font-weight: 600;
+            color: var(--forest-green);
+        }
+
+        .reviews-count {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .description {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .amenity-tag {
+            background: rgba(107,142,35,0.1);
+            color: var(--olive-green);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .contact-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .contact-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .contact-btn.phone {
+            background: var(--olive-green);
+        }
+
+        .contact-btn.phone:not(:disabled):hover {
+            background: var(--forest-green);
+        }
+
+        .contact-btn.email {
+            background: var(--deep-blue);
+        }
+
+        .contact-btn.email:not(:disabled):hover {
+            background: #3a8bc2;
+        }
+
+        .contact-btn.instagram {
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+        }
+
+        .contact-btn.whatsapp {
+            background: #25D366;
+        }
+
+        .contact-btn.whatsapp:not(:disabled):hover {
+            background: #1fb855;
+        }
+
+        .contact-btn.website {
+            background: var(--earth-brown);
+            grid-column: 1 / -1;
+        }
+
+        .contact-btn.website:not(:disabled):hover {
+            background: #6d5636;
+        }
+
+        /* Info Section */
+        .info-section {
+            background: linear-gradient(135deg, var(--olive-green) 0%, var(--forest-green) 100%);
+            color: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .info-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .info-section h2 {
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tip {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .tip h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--forest-green);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .no-results h3 {
+            color: var(--forest-green);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .accommodations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-btn.website {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="/" class="logo">GEYIKBAYIRI</a>
+            <ul class="nav-links">
+                <li><a href="#">Главная</a></li>
+                <li><a href="#">Где остановиться</a></li>
+                <li><a href="#">Маршруты</a></li>
+                <li><a href="#">О регионе</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Найди своё идеальное место для остановки</h1>
+            <p>Комфортные апартаменты среди гор Гейкбайыры для настоящих скалолазов. Почувствуй дух природы и свободы!</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Filters -->
+        <div class="filters-section">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="typeFilter">Тип размещения</label>
+                    <select id="typeFilter">
+                        <option value="">Все типы</option>
+                        <option value="Кемпинг">Кемпинг</option>
+                        <option value="Отель">Отель</option>
+                        <option value="Гостевой дом">Гостевой дом</option>
+                        <option value="Апартаменты">Апартаменты</option>
+                        <option value="Вилла">Вилла</option>
+                        <option value="Хостел">Хостел</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="ratingFilter">Минимальный рейтинг</label>
+                    <select id="ratingFilter">
+                        <option value="0">Все</option>
+                        <option value="4.0">4.0+</option>
+                        <option value="4.5">4.5+</option>
+                        <option value="4.8">4.8+</option>
+                        <option value="5.0">5.0</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sortBy">Сортировка</label>
+                    <select id="sortBy">
+                        <option value="popularity">По популярности</option>
+                        <option value="rating_high">По рейтингу (выше)</option>
+                        <option value="name">По названию</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="searchInput">Поиск по названию</label>
+                    <input type="text" id="searchInput" placeholder="Введите название...">
+                </div>
+            </div>
+            <div class="stats">
+                <span id="resultsCount">Показано: 0 из 0</span>
+                <button class="reset-btn" onclick="resetFilters()">Сбросить фильтры</button>
+            </div>
+        </div>
+
+        <!-- Accommodations Grid -->
+        <div id="accommodationsGrid" class="accommodations-grid"></div>
+    </div>
+
+    <!-- Info Section -->
+    <section class="info-section">
+        <div class="info-content">
+            <h2>Советы по выбору размещения</h2>
+            <p>Гейкбайыры — это рай для скалолазов со всего мира. Выбирая место для остановки, учитывайте свои предпочтения и стиль путешествия.</p>
+            <div class="tips">
+                <div class="tip">
+                    <h3>🏕️ Кемпинги</h3>
+                    <p>Идеально для общения с сообществом скалолазов. Атмосфера свободы и приключений.</p>
+                </div>
+                <div class="tip">
+                    <h3>🏨 Отели &amp; Гостевые дома</h3>
+                    <p>Комфорт после долгого дня на скалах. Удобства и уют в горах.</p>
+                </div>
+                <div class="tip">
+                    <h3>🏡 Апартаменты &amp; Виллы</h3>
+                    <p>Идеально для длительного проживания и групп. Свобода и простор.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Geyikbayiri.com.tr | Информационный портал для скалолазов</p>
+    </footer>
+
+    <script>
+        // Accommodations Data
+        const accommodations = [
+            {
+                id: 1,
+                name: "Josito",
+                type: "Кемпинг с домиками",
+                rating: 4.6,
+                reviews: 401,
+                description: "Популярный кемпинг среди скалолазов, идеальное место для встреч альпинистов",
+                phone: "",
+                email: "climbing@josito.de",
+                instagram: "",
+                whatsapp: "",
+                website: "josito.de",
+                amenities: ["Кемпинг", "Социальное место", "Вай-фай"]
+            },
+            {
+                id: 2,
+                name: "Camp Geyik",
+                type: "Кемпинг с домиками",
+                rating: 4.9,
+                reviews: 286,
+                description: "Полнофункциональный кемпинг с домиками, рестораном и барбекю. Идеален для групп",
+                phone: "+90 545 541 63 50",
+                email: "campgeyik@gmail.com",
+                instagram: "",
+                whatsapp: "",
+                website: "www.campgeyik.com",
+                amenities: ["Домики", "Ресторан", "Барбекю", "WiFi", "Парковка"]
+            },
+            {
+                id: 3,
+                name: "Rido Camping",
+                type: "Кемпинг",
+                rating: 4.5,
+                reviews: 217,
+                description: "Уютный кемпинг с палатками и бунгало, ресторан и бар на территории",
+                phone: "+90 541 687 42 31",
+                email: "",
+                instagram: "",
+                whatsapp: "",
+                website: "www.ridocamp.com.tr",
+                amenities: ["Палатки", "Бунгало", "Ресторан", "Бар", "WiFi"]
+            },
+            {
+                id: 4,
+                name: "Apa Mountain Lodge",
+                type: "Отель",
+                rating: 4.4,
+                reviews: 166,
+                description: "Горный отель с современными номерами и видом на горы. Спокойное место для отдыха",
+                phone: "+90 546 272 68 35",
+                email: "info@apamountainlodge.com",
+                instagram: "@apamountainlodge",
+                whatsapp: "",
+                website: "apamountainlodge.com",
+                amenities: ["Номера", "Ресторан", "Инстаграм", "Вид на горы"]
+            },
+            {
+                id: 5,
+                name: "Flying Goat Climbers Camping",
+                type: "Хостел / Кемпинг",
+                rating: 4.7,
+                reviews: 141,
+                description: "Легендарный кемпинг для скалолазов. Любимое место сообщества. Только наличные",
+                phone: "+90 539 827 23 86",
+                email: "info@flyinggoat.camp",
+                instagram: "",
+                whatsapp: "",
+                website: "www.flyinggoat.camp",
+                amenities: ["Кемпинг", "Хостел", "Сообщество скалолазов", "WiFi"]
+            },
+            {
+                id: 6,
+                name: "The Land Geyikbayiri",
+                type: "Арендуемое жилье",
+                rating: 4.6,
+                reviews: 116,
+                description: "Комфортное арендуемое жилье с обслуживанием. Идеально для семей и групп",
+                phone: "+90 535 251 32 29",
+                email: "stay@thelandgeyikbayiri.com",
+                instagram: "@thelandgeyikbayiri",
+                whatsapp: "+90 535 251 32 29",
+                website: "thelandgeyikbayiri.com",
+                amenities: ["Жилье", "Обслуживание", "Инстаграм", "WhatsApp"]
+            },
+            {
+                id: 7,
+                name: "Güden-Pearl Apart Hotel",
+                type: "Апартаменты",
+                rating: 4.7,
+                reviews: 107,
+                description: "Современные апартаменты с полным оснащением. Рядом с центром города",
+                phone: "",
+                email: "",
+                instagram: "",
+                whatsapp: "",
+                website: "gudenpearl.com",
+                amenities: ["Апартаменты", "Кухня", "Кондиционер"]
+            },
+            {
+                id: 8,
+                name: "VİTA CAMPING OTEL",
+                type: "Отель / Кемпинг",
+                rating: 4.8,
+                reviews: 74,
+                description: "Гибрид отеля и кемпинга. Всё лучшее из обоих миров прямо у скал",
+                phone: "+90 553 009 91 95",
+                email: "info@vitaclimbing.com",
+                instagram: "",
+                whatsapp: "",
+                website: "www.vitaclimbing.com",
+                amenities: ["Отель", "Кемпинг", "Домики", "Ресторан"]
+            },
+            {
+                id: 9,
+                name: "silyan villas",
+                type: "Вилла / Хостел",
+                rating: 4.4,
+                reviews: 50,
+                description: "Виллы и хостел в спокойном районе. Идеально для длительного проживания",
+                phone: "+90 531 696 09 53",
+                email: "",
+                instagram: "",
+                whatsapp: "",
+                website: "www.silyanvillas.com",
+                amenities: ["Виллы", "Хостел", "Спокойно", "Парковка"]
+            },
+            {
+                id: 10,
+                name: "Peakguesthouses Antalya",
+                type: "Кемпинг",
+                rating: 4.6,
+                reviews: 46,
+                description: "Гостевые дома идеальны для семей. Рядом с природными скальными секторами",
+                phone: "+49 177 655 22 08",
+                email: "",
+                instagram: "",
+                whatsapp: "",
+                website: "www.peakguesthouses.com",
+                amenities: ["Гостевые дома", "Для семей", "Природа"]
+            },
+            {
+                id: 11,
+                name: "RASAYANA GUEST HOUSE",
+                type: "Гостевой дом",
+                rating: 4.2,
+                reviews: 31,
+                description: "Уютный гостевой дом с личным подходом. Близко к скалам",
+                phone: "+90 242 241 33 00",
+                email: "",
+                instagram: "",
+                whatsapp: "",
+                website: "www.antalyarockclimbing.com",
+                amenities: ["Гостевой дом", "Личный подход", "Близко к скалам"]
+            },
+            {
+                id: 12,
+                name: "Seron Mountain House",
+                type: "Гостевой дом",
+                rating: 4.8,
+                reviews: 23,
+                description: "Небольшой уютный горный дом. Идеален для пар и групп друзей",
+                phone: "+90 530 429 41 80",
+                email: "seronhotel@gmail.com",
+                instagram: "@seronmountainhouse",
+                whatsapp: "",
+                website: "www.seronmountainhouse.com",
+                amenities: ["Гостевой дом", "Уютно", "Горный вид", "Инстаграм"]
+            },
+            {
+                id: 13,
+                name: "Aladaglar Camping Geyikbayiri Climber's House",
+                type: "Кемпинг",
+                rating: 5.0,
+                reviews: 20,
+                description: "Специальный кемпинг для скалолазов. Максимальный рейтинг!",
+                phone: "+90 534 201 89 95",
+                email: "",
+                instagram: "",
+                whatsapp: "+90 534 201 89 95",
+                website: "www.aladaglarcamping.com",
+                amenities: ["Кемпинг", "Для скалолазов", "5.0 звёзд", "WhatsApp"]
+            },
+            {
+                id: 14,
+                name: "Casa Blanca de Fero",
+                type: "Отель / Кемпинг",
+                rating: 5.0,
+                reviews: 20,
+                description: "Уникальное место сочетающее отель и кемпинг. 5-звездочный рейтинг",
+                phone: "+90 530 647 36 86",
+                email: "",
+                instagram: "@casablanca_de_fero",
+                whatsapp: "",
+                website: "www.flyindra.com",
+                amenities: ["Отель", "Кемпинг", "5.0 звёзд", "Инстаграм"]
+            },
+            {
+                id: 15,
+                name: "Geyikbayiri Mountain Holiday Village",
+                type: "Отель",
+                rating: 5.0,
+                reviews: 15,
+                description: "Полнофункциональная горная деревня. Всё необходимое на одной территории",
+                phone: "+90 539 441 07 71",
+                email: "",
+                instagram: "",
+                whatsapp: "",
+                website: "www.geyikbayiri.tr",
+                amenities: ["Отель", "Полный комплекс", "5.0 звёзд", "Ресторан"]
+            },
+            {
+                id: 16,
+                name: "Green Olbia - Mountain Villa Rentals",
+                type: "Вилла",
+                rating: 5.0,
+                reviews: 1,
+                description: "Премиум виллы в горах. Новое место с отличной оценкой",
+                phone: "+90 242 229 62 29",
+                email: "",
+                instagram: "",
+                whatsapp: "",
+                website: "greenolbia.modelinvest.com",
+                amenities: ["Виллы", "Премиум", "5.0 звёзд", "Горный вид"]
+            }
+        ];
+
+        let filteredAccommodations = [...accommodations];
+
+        // Generate stars
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 !== 0;
+            let stars = '★'.repeat(fullStars);
+            if (hasHalfStar) stars += '☆';
+            return stars;
+        }
+
+        // Create accommodation card
+        function createAccommodationCard(acc) {
+            const hasPhone = acc.phone && acc.phone.trim() !== '';
+            const hasEmail = acc.email && acc.email.trim() !== '';
+            const hasInstagram = acc.instagram && acc.instagram.trim() !== '';
+            const hasWhatsapp = acc.whatsapp && acc.whatsapp.trim() !== '';
+            const hasWebsite = acc.website && acc.website.trim() !== '';
+
+            return `
+                <div class="accommodation-card">
+                    <div class="card-header">
+                        <h3>${acc.name}</h3>
+                        <div class="card-type">${acc.type}</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="rating">
+                            <span class="stars">${generateStars(acc.rating)}</span>
+                            <span class="rating-value">${acc.rating.toFixed(1)}</span>
+                            <span class="reviews-count">(${acc.reviews} отзывов)</span>
+                        </div>
+                        <p class="description">${acc.description}</p>
+                        <div class="amenities">
+                            ${acc.amenities.map(amenity => `<span class="amenity-tag">${amenity}</span>`).join('')}
+                        </div>
+                        <div class="contact-buttons">
+                            <button class="contact-btn phone" ${!hasPhone ? 'disabled' : ''} onclick="handlePhone('${acc.phone}', ${hasPhone})">
+                                📞 Телефон
+                            </button>
+                            <a href="mailto:${acc.email}" class="contact-btn email" ${!hasEmail ? 'disabled' : ''} onclick="return ${hasEmail}">
+                                ✉️ Почта
+                            </a>
+                            <a href="https://instagram.com/${acc.instagram.replace('@', '')}" target="_blank" class="contact-btn instagram" ${!hasInstagram ? 'disabled' : ''} onclick="return ${hasInstagram}">
+                                📷 Instagram
+                            </a>
+                            <button class="contact-btn whatsapp" ${!hasWhatsapp ? 'disabled' : ''} onclick="handleWhatsApp('${acc.whatsapp}', ${hasWhatsapp})">
+                                💬 WhatsApp
+                            </button>
+                            <a href="https://${acc.website}" target="_blank" class="contact-btn website" ${!hasWebsite ? 'disabled' : ''} onclick="return ${hasWebsite}">
+                                🌐 Посетить сайт
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Handle phone click
+        function handlePhone(phone, hasPhone) {
+            if (!hasPhone) return;
+            window.location.href = `tel:${phone}`;
+        }
+
+        // Handle WhatsApp click
+        function handleWhatsApp(whatsapp, hasWhatsapp) {
+            if (!hasWhatsapp) return;
+            const cleanNumber = whatsapp.replace(/\D/g, '');
+            window.open(`https://wa.me/${cleanNumber}`, '_blank');
+        }
+
+        // Render accommodations
+        function renderAccommodations() {
+            const grid = document.getElementById('accommodationsGrid');
+            
+            if (filteredAccommodations.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <h3>Ничего не найдено</h3>
+                        <p>Попробуйте изменить фильтры поиска</p>
+                    </div>
+                `;
+            } else {
+                grid.innerHTML = filteredAccommodations.map(acc => createAccommodationCard(acc)).join('');
+            }
+            
+            // Update stats
+            document.getElementById('resultsCount').textContent = 
+                `Показано: ${filteredAccommodations.length} из ${accommodations.length}`;
+        }
+
+        // Apply filters
+        function applyFilters() {
+            const typeFilter = document.getElementById('typeFilter').value.toLowerCase();
+            const ratingFilter = parseFloat(document.getElementById('ratingFilter').value);
+            const sortBy = document.getElementById('sortBy').value;
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+
+            // Filter
+            filteredAccommodations = accommodations.filter(acc => {
+                const matchesType = !typeFilter || acc.type.toLowerCase().includes(typeFilter);
+                const matchesRating = acc.rating >= ratingFilter;
+                const matchesSearch = !searchQuery || 
+                    acc.name.toLowerCase().includes(searchQuery) ||
+                    acc.description.toLowerCase().includes(searchQuery);
+                
+                return matchesType && matchesRating && matchesSearch;
+            });
+
+            // Sort
+            if (sortBy === 'popularity') {
+                filteredAccommodations.sort((a, b) => b.reviews - a.reviews);
+            } else if (sortBy === 'rating_high') {
+                filteredAccommodations.sort((a, b) => b.rating - a.rating);
+            } else if (sortBy === 'name') {
+                filteredAccommodations.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            renderAccommodations();
+        }
+
+        // Reset filters
+        function resetFilters() {
+            document.getElementById('typeFilter').value = '';
+            document.getElementById('ratingFilter').value = '0';
+            document.getElementById('sortBy').value = 'popularity';
+            document.getElementById('searchInput').value = '';
+            applyFilters();
+        }
+
+        // Event listeners
+        document.getElementById('typeFilter').addEventListener('change', applyFilters);
+        document.getElementById('ratingFilter').addEventListener('change', applyFilters);
+        document.getElementById('sortBy').addEventListener('change', applyFilters);
+        document.getElementById('searchInput').addEventListener('input', applyFilters);
+
+        // Initial render
+        renderAccommodations();
+    </script>
+</body>
+</html>
